@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { clearSession, getUser } from '../lib/api';
@@ -6,7 +7,8 @@ import { clearSession, getUser } from '../lib/api';
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const user = typeof window !== 'undefined' ? getUser() : null;
+  const [user, setUser] = useState(null);
+useEffect(() => { setUser(getUser()); }, []);
 
   const link = (href, label) => (
     <Link
