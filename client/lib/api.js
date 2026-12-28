@@ -37,7 +37,7 @@ export async function api(path, { method = 'GET', body, formData } = {}) {
   if (!res.ok) {
     if (res.status === 401 && typeof window !== 'undefined') {
       clearSession();
-      window.location.href = '/login';
+      window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/login/`;
     }
     throw new Error(data?.error?.message || `Request failed (${res.status})`);
   }

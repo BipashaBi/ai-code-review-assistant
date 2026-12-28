@@ -1,15 +1,15 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'next/navigation';
-import Navbar from '../../../components/Navbar';
-import SeverityBadge from '../../../components/SeverityBadge';
-import { api } from '../../../lib/api';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import Navbar from '../../components/Navbar';
+import SeverityBadge from '../../components/SeverityBadge';
+import { api } from '../../lib/api';
 
 const POLL_MS = 2500;
 const POLL_TIMEOUT_MS = 2 * 60 * 1000;
 
-export default function ReviewPage() {
-  const { id } = useParams();
+function Review() {
+  const id = useSearchParams().get('id');
   const [review, setReview] = useState(null);
   const [error, setError] = useState('');
   const [stage, setStage] = useState('all');
@@ -197,5 +197,13 @@ export default function ReviewPage() {
         )}
       </main>
     </>
+  );
+}
+
+export default function ReviewPage() {
+  return (
+    <Suspense>
+      <Review />
+    </Suspense>
   );
 }

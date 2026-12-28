@@ -80,7 +80,7 @@ export default function DashboardPage() {
           {data.reviews.map((r) => (
             <li key={r.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-4">
               <div>
-                <Link href={`/reviews/${r.id}`} className="font-medium hover:text-emerald-400">
+                <Link href={`/review?id=${r.id}`} className="font-medium hover:text-emerald-400">
                   {r.title}
                 </Link>
                 <p className="mt-1 text-xs text-slate-500">

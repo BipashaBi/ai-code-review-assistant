@@ -31,7 +31,7 @@ export default function NewReviewPage() {
         ({ submission } = await api('/submissions', { method: 'POST', formData: fd }));
       }
       const { review } = await api(`/submissions/${submission.id}/reviews`, { method: 'POST' });
-      router.push(`/reviews/${review.id}`);
+      router.push(`/review?id=${review.id}`);
     } catch (err) {
       setError(err.message);
       setLoading(false);
